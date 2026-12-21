@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StudyTrack – Cloud Engineer Path</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>☁️ StudyTrack <span>Cloud Engineer from Zero</span></h1>
+  <nav>
+    <button class="tab active" data-tab="dash">Dashboard</button>
+    <button class="tab" data-tab="plan">Study Plan</button>
+    <button class="tab" data-tab="settings">Settings</button>
+  </nav>
+</header>
+
+<main>
+<!-- DASHBOARD -->
+<section id="dash" class="view active">
+  <div class="grid">
+    <div class="card" id="todayCard">
+      <h2>Today</h2>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120" class="ring">
+          <circle cx="60" cy="60" r="52" class="ring-bg"/>
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="ringFg"/>
+        </svg>
+        <div class="ring-text"><b id="todayHours">0h 0m</b><small id="todayGoal">of 7h</small></div>
+      </div>
+      <p id="todayMsg" class="muted"></p>
+    </div>
+
+    <div class="card">
+      <h2>This week</h2>
+      <div class="big" id="weekHours">0h</div>
+      <div class="bar"><div id="weekBar"></div></div>
+      <p class="muted" id="weekGoal"></p>
+      <div class="week-days" id="weekDays"></div>
+    </div>
+
+    <div class="card">
+      <h2>Consistency (30 days)</h2>
+      <div class="stats">
+        <div><b id="stStreak">0</b><small>🔥 goal streak</small></div>
+        <div><b id="stBest">0</b><small>best streak</small></div>
+        <div><b id="stGoalPct">0%</b><small>days goal hit</small></div>
+        <div><b id="stStudyPct">0%</b><small>days studied</small></div>
+        <div><b id="stAvg">0h</b><small>avg / day</small></div>
+        <div><b id="stTotal">0h</b><small>all-time</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card">
+      <h2>🍅 Pomodoro</h2>
+      <div class="modes">
+        <button data-mode="focus" class="mode active">Focus</button>
+        <button data-mode="short" class="mode">Short break</button>
+        <button data-mode="long" class="mode">Long break</button>
+      </div>
+      <div class="timer" id="timer">25:00</div>
+      <label>Studying
+        <select id="pomoSubject"></select>
+      </label>
+      <div class="row">
+        <button id="pStart" class="primary">Start</button>
+        <button id="pPause">Pause</button>
+        <button id="pReset">Reset</button>
+        <button id="pSkip">Skip</button>
+      </div>
+      <p class="muted" id="pInfo"></p>
+      <button id="notifBtn" class="link">🔔 Enable browser notifications</button>
+    </div>
+
+    <div class="card">
+      <h2>➕ Log study time</h2>
+      <form id="logForm">
+        <label>Subject <select id="logSubject"></select></label>
+        <label>Date <input type="date" id="logDate" required></label>
+        <div class="row">
+          <label>Hours <input type="number" id="logH" min="0" max="24" value="1"></label>
+          <label>Minutes <input type="number" id="logM" min="0" max="59" value="0"></label>
+        </div>
+        <label>What did you study? <input type="text" id="logNote" placeholder="e.g. VPC subnets, route tables"></label>
+        <button class="primary" type="submit">Add</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Activity (last 26 weeks)</h2>
+    <div class="heat-scroll"><div id="heat"></div></div>
+    <div class="legend">Less
+      <i class="cell l0"></i><i class="cell l1"></i><i class="cell l2"></i><i class="cell l3"></i><i class="cell l4"></i>
+      Goal reached ✨
+    </div>
+  </div>
+
+  <div class="grid two">
+    <div class="card"><h2>Time by subject (this week)</h2><div id="subjects"></div></div>
+    <div class="card"><h2>Recent sessions</h2><ul id="logList" class="loglist"></ul></div>
+  </div>
+</section>
+
+<!-- PLAN -->
+<section id="plan" class="view">
+  <div class="card">
+    <h2>Roadmap: zero → Cloud Engineer</h2>
+    <p class="muted">At ~45 h/week this is roughly 7–8 months. Tick topics as you finish them.</p>
+    <div class="bar big-bar"><div id="planBar"></div></div>
+    <p id="planPct" class="muted"></p>
+  </div>
+  <div id="planList"></div>
+</section>
+
+<!-- SETTINGS -->
+<section id="settings" class="view">
+  <div class="card">
+    <h2>Goals & Pomodoro</h2>
+    <form id="setForm" class="settings-grid">
+      <label>Daily goal (hours) <input type="number" step="0.5" min="0.5" id="sDaily"></label>
+      <label>Weekly goal (hours) <input type="number" step="1" min="1" id="sWeekly"></label>
+      <label>Focus (min) <input type="number" min="1" id="sFocus"></label>
+      <label>Short break (min) <input type="number" min="1" id="sShort"></label>
+      <label>Long break (min) <input type="number" min="1" id="sLong"></label>
+      <button class="primary" type="submit">Save</button>
+    </form>
+  </div>
+  <div class="card">
+    <h2>Backup</h2>
+    <div class="row">
+      <button id="exportBtn">Export JSON</button>
+      <label class="filebtn">Import JSON<input type="file" id="importFile" accept=".json" hidden></label>
+      <button id="resetBtn" class="danger">Reset all data</button>
+    </div>
+  </div>
+</section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
